@@ -2128,16 +2128,14 @@ footer {
 .lp-row.lp-us .lp-pts { background: #FFD700; color: #000000; }
 .lp-row.lp-us .lp-pos { background: #000000; color: #FFD700; }
 @media (max-width: 600px) {
-    .lp-table { min-width: 0; }
+    /* pe telefon: toate coloanele (M, V, E, Î, golaveraj, forma, pct), tabelul se glisează stânga-dreapta */
+    .lp-table { min-width: 480px; }
     .lp-row {
-        grid-template-columns: 24px 24px minmax(0, 1fr) 22px 52px 78px 32px;
+        grid-template-columns: 24px 24px minmax(120px, 1fr) 22px 22px 22px 22px 58px 70px 32px;
         column-gap: 4px;
         padding: 6px 0;
         font-size: 12px;
     }
-    .lp-row > span:nth-child(5),
-    .lp-row > span:nth-child(6),
-    .lp-row > span:nth-child(7) { display: none; }
     .lp-pos { width: 22px; height: 22px; font-size: 12px; }
     .lp-crest, .lp-crest-ph { width: 22px; height: 22px; }
     .lp-team { padding: 5px 6px; font-size: 12px; }
