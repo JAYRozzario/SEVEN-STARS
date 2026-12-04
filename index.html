@@ -2159,6 +2159,18 @@ footer {
 @media (max-width: 768px) {
     .promo-banner { margin: 0 10px 15px; }
 }
+
+/* ===== Turnee ===== */
+.tournament {
+    max-width: 900px;
+}
+.tournament img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
 </style>
 </head>
 <body>
@@ -2166,6 +2178,7 @@ footer {
 <nav class="side-nav">
     <div class="side-nav-title"><img src="logo.png.png" alt="SEVEN Stars"></div>
     <a href="#" onclick="goHome(); return false;" id="nav-home" class="nav-home"><span class="nav-icon">🏠</span> Acasă</a>
+    <a href="#" onclick="toggleSection('turnee'); return false;" id="nav-turnee" class="nav-home"><span class="nav-icon">🏆</span> Turnee</a>
     <a href="#" onclick="toggleSection('echipa'); return false;" id="nav-echipa" class="nav-home"><span class="nav-icon">👥</span> Echipa</a>
     <div class="nav-group" id="grp-galben">
         <a href="#" onclick="toggleNavGroup('galben'); return false;" id="nav-grp-galben" class="nav-galben nav-group-btn"><span class="nav-icon">🟡</span> Seven Stars Galben <span class="nav-caret">▼</span></a>
@@ -4018,6 +4031,16 @@ class="youtube-btn">
         </tr>
         
     </table>
+
+</section>
+
+<section id="turnee" class="toggle-section">
+
+    <h2>Turnee</h2>
+
+    <div class="tournament">
+        <img src="bdi1.webp?v=2" alt="BDI Elite Cup, 18-20 decembrie 2026, categoria 2018 4+1 - Seven Stars București" width="1600" height="1067" loading="lazy">
+    </div>
 
 </section>
 
