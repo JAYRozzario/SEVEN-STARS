@@ -2163,6 +2163,12 @@ footer {
 body.section-open header,
 body.section-open .hero-row,
 body.section-open .results-carousel { display: none; }
+
+.tr-title {
+    margin: 26px 0 12px;
+    font-size: 18px;
+    color: #000000;
+}
 </style>
 </head>
 <body>
@@ -3151,6 +3157,91 @@ body.section-open .results-carousel { display: none; }
         section.classList.add("has-cards");
     }
 
+    // ===== TURNEU (BDI Elite Cup) =====
+    // Program: cand aflati tintarul, completati / adaugati randuri aici.
+    //   data: "18.12.2026", ora: "10:00", meci: "Echipa A - Echipa B", scor: "3-1" (gol "" pana se joaca)
+    //   Adversarii necunoscuti raman "De stabilit".
+    var TURNEU_MECIURI = [
+        { data: "18.12.2026", ora: "", meci: "Seven Stars - De stabilit", scor: "" },
+        { data: "19.12.2026", ora: "", meci: "Seven Stars - De stabilit", scor: "" },
+        { data: "20.12.2026", ora: "", meci: "Seven Stars - De stabilit", scor: "" }
+    ];
+    // Clasament grupa: n = echipa, w/d/l = victorii/egaluri/infrangeri, gf/ga = goluri date/primite,
+    // f = forma (V/E/I). Punctele si ordinea se calculeaza singure.
+    var TURNEU_CLASAMENT = [
+        { n: "Seven Stars", w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+        { n: "Echipa 2",    w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+        { n: "Echipa 3",    w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+        { n: "Echipa 4",    w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" }
+    ];
+    var TURNEU_NOTA = "Programul și grupa se actualizează când apare tragerea la sorți.";
+
+    function buildTournament() {
+        var box = document.getElementById("turneu-meciuri");
+        if (box) {
+            box.innerHTML = "";
+            TURNEU_MECIURI.forEach(function(m) {
+                var teams = m.meci.split(/\s-\s/);
+                if (teams.length !== 2) return;
+                var sm = (m.scor || "").match(/^(\d+)\s*-\s*(\d+)$/);
+                var card = document.createElement("div");
+                card.className = "res-card";
+                var top = document.createElement("div");
+                top.className = "res-card-top";
+                var when = document.createElement("span");
+                when.textContent = m.data + " • " + (m.ora || "ora de stabilit");
+                top.appendChild(when);
+                var badge = document.createElement("span");
+                var cls = "", txt = "Programat";
+                if (sm) {
+                    var a = parseInt(sm[1], 10), b = parseInt(sm[2], 10);
+                    var usFirst = /^seven stars/i.test(teams[0].trim());
+                    var us = usFirst ? a : b, them = usFirst ? b : a;
+                    cls = us > them ? "win" : us === them ? "draw" : "loss";
+                    txt = us > them ? "Victorie" : us === them ? "Egal" : "Înfrângere";
+                }
+                badge.className = "res-badge " + cls;
+                badge.textContent = txt;
+                top.appendChild(badge);
+                card.appendChild(top);
+                var main = document.createElement("div");
+                main.className = "res-main";
+                var t = document.createElement("div");
+                t.className = "res-teams";
+                t.appendChild(resTeamRow(teams[0].trim(), sm ? sm[1] : "-"));
+                t.appendChild(resTeamRow(teams[1].trim(), sm ? sm[2] : "-"));
+                main.appendChild(t);
+                card.appendChild(main);
+                box.appendChild(card);
+            });
+        }
+        var cl = document.getElementById("turneu-clasament");
+        if (cl) {
+            var rows = TURNEU_CLASAMENT.map(function(r) {
+                return { n: r.n, w: r.w, d: r.d, l: r.l, gf: r.gf, ga: r.ga, f: r.f,
+                         us: /^seven stars/i.test(r.n), m: r.w + r.d + r.l, p: r.w * 3 + r.d };
+            });
+            rows.sort(function(a, b) {
+                return (b.p - a.p) || ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf) || (a.us ? -1 : b.us ? 1 : 0);
+            });
+            var html = '<div class="lp-table"><div class="lp-row lp-head"><span></span><span></span>' +
+                '<span class="lp-team">Echipa</span><span>M</span><span>V</span><span>E</span><span>Î</span>' +
+                '<span>Golaveraj</span><span>Forma</span><span>Pct</span></div>';
+            rows.forEach(function(r, i) {
+                html += '<div class="lp-row' + (r.us ? ' lp-us' : '') + '">' +
+                    '<span class="lp-pos">' + (i + 1) + '</span>' +
+                    '<span>' + lpCrest(r.n) + '</span>' +
+                    '<span class="lp-team">' + r.n + '</span>' +
+                    '<span>' + r.m + '</span><span>' + r.w + '</span><span>' + r.d + '</span><span>' + r.l + '</span>' +
+                    '<span>' + r.gf + ' – ' + r.ga + '</span>' + lpForm(r.f) +
+                    '<span class="lp-pts">' + r.p + '</span></div>';
+            });
+            cl.innerHTML = html + '</div>';
+        }
+        var nota = document.getElementById("turneu-nota");
+        if (nota) nota.textContent = TURNEU_NOTA;
+    }
+
     document.addEventListener("DOMContentLoaded", function() {
         applyMatch(pickNextMatch());
         addPendingResults();
@@ -3168,6 +3259,7 @@ body.section-open .results-carousel { display: none; }
         buildResultsCarousel();
         buildResultCards();
         buildResultCards("negru");
+        buildTournament();
         attachBannerCrests();
         attachCountdownCrests();
         attachCountdownCrestsNeg();
@@ -4034,6 +4126,14 @@ class="youtube-btn">
     <div class="tournament">
         <img src="bdi1.webp?v=2" alt="BDI Elite Cup, 18-20 decembrie 2026, categoria 2018 4+1 - Seven Stars București" width="1600" height="1067" loading="lazy">
     </div>
+
+    <h3 class="tr-title">📅 Program meciuri</h3>
+    <div class="res-cards" id="turneu-meciuri"></div>
+
+    <h3 class="tr-title">🏅 Clasament grupă</h3>
+    <div class="lp-wrap" id="turneu-clasament"></div>
+    <div class="top-scorers-total" id="turneu-nota"></div>
+
 
 </section>
 
