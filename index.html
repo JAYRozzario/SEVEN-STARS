@@ -2157,6 +2157,12 @@ footer {
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
+
+/* Cand e deschisa o sectiune din meniu, ascundem continutul de pe Acasa
+   (poza mare de sus, bannerele si caruselul de rezultate). */
+body.section-open header,
+body.section-open .hero-row,
+body.section-open .results-carousel { display: none; }
 </style>
 </head>
 <body>
@@ -3318,6 +3324,7 @@ footer {
         });
         document.querySelectorAll(".nav-group").forEach(function(g) { g.classList.remove("open"); });
         document.getElementById("nav-home").classList.add("active");
+        document.body.classList.remove("section-open");
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3375,6 +3382,8 @@ footer {
             document.querySelectorAll(".nav-group").forEach(function(g) { g.classList.remove("open"); });
         }
 
+        document.body.classList.remove("section-open");
+        if (isOpen) document.getElementById("nav-home").classList.add("active");
         if (!isOpen) {
             section.classList.add("open");
             navBtn.classList.add("active");
@@ -3383,7 +3392,8 @@ footer {
                 document.querySelectorAll(".nav-group").forEach(function(g) { g.classList.remove("open"); });
                 if (window.innerWidth > 768) grp.classList.add("open");
             }
-            section.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.body.classList.add("section-open");
+            window.scrollTo({ top: 0, behavior: "smooth" });
             if (id === "golgheter" || id === "pase-de-gol") {
                 playRankRoll(section);
             }
