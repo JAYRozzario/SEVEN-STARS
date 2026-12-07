@@ -2144,6 +2144,82 @@ footer {
     .lp-pts { font-size: 13px; padding: 5px 0; }
     .lp-row.lp-head { font-size: 9px; letter-spacing: 0.5px; }
 }
+
+
+/* ===== Turnee ===== */
+.tournament {
+    max-width: 900px;
+}
+.tournament img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Cand e deschisa o sectiune din meniu, ascundem continutul de pe Acasa
+   (poza mare de sus, bannerele si caruselul de rezultate). */
+body.section-open header,
+body.section-open .hero-row,
+body.section-open .results-carousel { display: none; }
+
+.tr-title {
+    margin: 26px 0 12px;
+    font-size: 18px;
+    color: #000000;
+}
+
+.tr-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 4px;
+}
+.tr-tab {
+    border: 2px solid #000000;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.15s, box-shadow 0.15s;
+}
+.tr-tab.tr-galben { background: #FFD700; color: #000000; }
+.tr-tab.tr-negru { background: #000000; color: #FFD700; }
+.tr-tab:hover { opacity: 0.85; }
+.tr-tab.active { opacity: 1; box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.45); }
+.tr-panel { display: none; }
+.tr-panel.open { display: block; }
+
+.tr-group { margin-bottom: 18px; }
+.tr-group-name {
+    display: inline-block;
+    background: #1b2a4a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 8px 8px 0 0;
+}
+.tr-group-name::before { content: "● "; color: #FFD700; }
+
+.tr-day {
+    margin: 22px 0 10px;
+    padding: 9px 14px;
+    background: #1b2a4a;
+    color: #FFD700;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 10px;
+}
+.res-card.tr-ours { box-shadow: inset 0 0 0 2px #FFD700; background: #fffbe6; }
+.tr-mnr { color: #999999; }
 </style>
 </head>
 <body>
@@ -2151,6 +2227,7 @@ footer {
 <nav class="side-nav">
     <div class="side-nav-title"><img src="logo.png.png" alt="SEVEN Stars"></div>
     <a href="#" onclick="goHome(); return false;" id="nav-home" class="nav-home"><span class="nav-icon">🏠</span> Acasă</a>
+    <a href="#" onclick="toggleSection('turnee'); return false;" id="nav-turnee" class="nav-home"><span class="nav-icon">🏆</span> Turnee</a>
     <a href="#" onclick="toggleSection('echipa'); return false;" id="nav-echipa" class="nav-home"><span class="nav-icon">👥</span> Echipa</a>
     <div class="nav-group" id="grp-galben">
         <a href="#" onclick="toggleNavGroup('galben'); return false;" id="nav-grp-galben" class="nav-galben nav-group-btn"><span class="nav-icon">🟡</span> Seven Stars Galben <span class="nav-caret">▼</span></a>
@@ -2339,6 +2416,7 @@ footer {
     <div class="rc-track" id="results-track"></div>
     <button type="button" class="rc-arrow" aria-label="Înainte" onclick="scrollResults(1)">&#8250;</button>
 </div>
+
 
 <script>
     // Citeste tabelul "Meciuri Viitoare" si gaseste automat primul meci cu
@@ -2635,6 +2713,9 @@ footer {
         "Galactik": "Galactik.png",
         "Intergalaxy": "Intergalaxy.png",
         "ACS Inter Galaxy": "Intergalaxy.png",
+        "Inter Galaxy Bucuresti": "Intergalaxy.png",
+        "Seven Star Junior A.": "Seven Stars.png",
+        "Seven Star Junior G.": "Seven Stars.png",
         "Luc Buc": "Luc Buc.png",
         "Marius Lacatus": "Marius Lacatus.png",
         "Partizan": "Partizan.png",
@@ -2998,7 +3079,7 @@ footer {
 
     function resTeamRow(name, goals) {
         var row = document.createElement("div");
-        row.className = "res-team" + (/^seven stars/i.test(name) ? " us" : "");
+        row.className = "res-team" + (/^seven star/i.test(name) ? " us" : "");
         var file = crestFile(name);
         var cr;
         if (file) {
@@ -3130,6 +3211,168 @@ footer {
         section.classList.add("has-cards");
     }
 
+    // ===== TURNEU (BDI Elite Cup) =====
+    // Fiecare buton (Seven Star Junior G. / Seven Star Junior A.) arata programul grupei lui, pe zile,
+    // si clasamentul grupei. Meciurile echipei noastre sunt evidentiate cu galben.
+    // Meci: { zi: "Vineri 18.12", data: "18.12.2026", ora: "11:30", nr: "M2", meci: "Echipa A - Echipa B", scor: "" }
+    // Cand se joaca, scrie scorul, ex. scor: "3-1" (in ordinea echipelor din "meci").
+    // Clasament: n = echipa, w/d/l = victorii/egaluri/infrangeri, gf/ga = goluri date/primite, f = forma (V/E/I).
+    var TURNEU = {
+        G: {
+            grupa: "Grupa B",
+            meciuri: [
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "13:50", nr: "M6",  meci: "ACS Lazio București - Seven Star Junior G.", scor: "" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "14:25", nr: "M7",  meci: "CS Oxigen Mov - Lions Bucuresti Alb", scor: "" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "15:00", nr: "M8",  meci: "Real Mioveni - ACS Lazio București", scor: "" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "15:35", nr: "M9",  meci: "Seven Star Junior G. - Lions Bucuresti Alb", scor: "" },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "15:35", nr: "M21", meci: "Real Mioveni - Seven Star Junior G.", scor: "" },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "16:10", nr: "M22", meci: "ACS Lazio București - CS Oxigen Mov", scor: "" },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "16:45", nr: "M23", meci: "Lions Bucuresti Alb - Real Mioveni", scor: "" },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "17:20", nr: "M24", meci: "CS Oxigen Mov - Seven Star Junior G.", scor: "" },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "17:55", nr: "M25", meci: "Lions Bucuresti Alb - ACS Lazio București", scor: "" }
+            ]
+        },
+        A: {
+            grupa: "Grupa A",
+            meciuri: [
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "11:30", nr: "M2",  meci: "Seven Star Junior A. - Dinamo Bucuresti", scor: "" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "12:05", nr: "M3",  meci: "CS Afumați - Inter Galaxy Bucuresti", scor: "" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "12:40", nr: "M4",  meci: "CS Oxigen Alb - Seven Star Junior A.", scor: "" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "13:15", nr: "M5",  meci: "Dinamo Bucuresti - CS Afumați", scor: "" },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "18:30", nr: "M26", meci: "Dinamo Bucuresti - CS Oxigen Alb", scor: "" },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "19:05", nr: "M27", meci: "Seven Star Junior A. - CS Afumați", scor: "" },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "20:50", nr: "M30", meci: "Seven Star Junior A. - Inter Galaxy Bucuresti", scor: "" }
+            ]
+        }
+    };
+    // Grupele turneului. Ordinea din lista se pastreaza la egalitate de puncte.
+    var TURNEU_GRUPE = {
+        "Grupa A": [
+            { n: "Inter Galaxy Bucuresti", w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+            { n: "CS Oxigen Alb",          w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+            { n: "Dinamo Bucuresti",       w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+            { n: "Seven Star Junior A.",   w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+            { n: "CS Afumați",             w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" }
+        ],
+        "Grupa B": [
+            { n: "ACS Lazio București",    w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+            { n: "Seven Star Junior G.",   w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+            { n: "CS Oxigen Mov",          w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+            { n: "Lions Bucuresti Alb",    w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
+            { n: "Real Mioveni",           w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" }
+        ]
+    };
+    var TURNEU_NOTA = "Duminică 20.12: fazele eliminatorii, programul apare după grupe.";
+
+    function isOurs(name) { return /^seven star/i.test((name || "").trim()); }
+
+    function showTournamentTeam(team) {
+        document.querySelectorAll(".tr-tab").forEach(function(b) {
+            b.classList.toggle("active", b.getAttribute("data-team") === team);
+        });
+        document.querySelectorAll(".tr-panel").forEach(function(p) {
+            p.classList.toggle("open", p.id === "tr-panel-" + team);
+        });
+    }
+
+    function buildTournamentMatches(box, list) {
+        box.innerHTML = "";
+        var lastDay = "";
+        list.forEach(function(m) {
+            var teams = m.meci.split(/\s-\s/);
+            if (teams.length !== 2) return;
+            var sm = (m.scor || "").match(/^(\d+)\s*-\s*(\d+)$/);
+            var ours = isOurs(teams[0]) || isOurs(teams[1]);
+            if (lastDay !== m.zi && m.zi) {
+                lastDay = m.zi;
+                var dh = document.createElement("div");
+                dh.className = "tr-day";
+                dh.style.gridColumn = "1 / -1";
+                dh.textContent = "📅 " + m.zi + " · faza grupelor";
+                box.appendChild(dh);
+            }
+            var card = document.createElement("div");
+            card.className = "res-card" + (ours ? " tr-ours" : "");
+            var top = document.createElement("div");
+            top.className = "res-card-top";
+            var when = document.createElement("span");
+            when.textContent = (m.nr ? m.nr + " • " : "") + m.data + " • " + (m.ora || "ora de stabilit");
+            top.appendChild(when);
+            var badge = document.createElement("span");
+            var cls = "", txt = "Programat";
+            if (sm) {
+                var a = parseInt(sm[1], 10), b = parseInt(sm[2], 10);
+                var usFirst = isOurs(teams[0]);
+                var us = usFirst ? a : b, them = usFirst ? b : a;
+                cls = us > them ? "win" : us === them ? "draw" : "loss";
+                txt = us > them ? "Victorie" : us === them ? "Egal" : "Înfrângere";
+            }
+            badge.className = "res-badge " + cls;
+            badge.textContent = txt;
+            top.appendChild(badge);
+            card.appendChild(top);
+            var main = document.createElement("div");
+            main.className = "res-main";
+            var t = document.createElement("div");
+            t.className = "res-teams";
+            t.appendChild(resTeamRow(teams[0].trim(), sm ? sm[1] : "-"));
+            t.appendChild(resTeamRow(teams[1].trim(), sm ? sm[2] : "-"));
+            main.appendChild(t);
+            card.appendChild(main);
+            box.appendChild(card);
+        });
+    }
+
+    function buildTournamentTable(box, list) {
+        var rows = list.map(function(r, idx) {
+            return { n: r.n, w: r.w, d: r.d, l: r.l, gf: r.gf, ga: r.ga, f: r.f, idx: idx,
+                     us: isOurs(r.n), m: r.w + r.d + r.l, p: r.w * 3 + r.d };
+        });
+        rows.sort(function(a, b) {
+            return (b.p - a.p) || ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf) || (a.idx - b.idx);
+        });
+        var html = '<div class="lp-table"><div class="lp-row lp-head"><span></span><span></span>' +
+            '<span class="lp-team">Echipa</span><span>M</span><span>V</span><span>E</span><span>Î</span>' +
+            '<span>Golaveraj</span><span>Forma</span><span>Pct</span></div>';
+        rows.forEach(function(r, i) {
+            html += '<div class="lp-row' + (r.us ? ' lp-us' : '') + '">' +
+                '<span class="lp-pos">' + (i + 1) + '</span>' +
+                '<span>' + lpCrest(r.n) + '</span>' +
+                '<span class="lp-team">' + r.n + '</span>' +
+                '<span>' + r.m + '</span><span>' + r.w + '</span><span>' + r.d + '</span><span>' + r.l + '</span>' +
+                '<span>' + r.gf + ' – ' + r.ga + '</span>' + lpForm(r.f) +
+                '<span class="lp-pts">' + r.p + '</span></div>';
+        });
+        box.innerHTML = html + '</div>';
+    }
+
+    function buildTournament() {
+        Object.keys(TURNEU).forEach(function(k) {
+            var panel = document.getElementById("tr-panel-" + k);
+            if (!panel) return;
+            panel.innerHTML = "";
+            var h = document.createElement("h3");
+            h.className = "tr-title";
+            h.textContent = "📅 Program " + TURNEU[k].grupa;
+            panel.appendChild(h);
+            var mb = document.createElement("div");
+            mb.className = "res-cards";
+            panel.appendChild(mb);
+            buildTournamentMatches(mb, TURNEU[k].meciuri);
+            var h2 = document.createElement("h3");
+            h2.className = "tr-title";
+            h2.textContent = "🏅 Clasament " + TURNEU[k].grupa;
+            panel.appendChild(h2);
+            var tb = document.createElement("div");
+            tb.className = "lp-wrap";
+            panel.appendChild(tb);
+            buildTournamentTable(tb, TURNEU_GRUPE[TURNEU[k].grupa] || []);
+        });
+        var nota = document.getElementById("turneu-nota");
+        if (nota) nota.textContent = TURNEU_NOTA;
+        showTournamentTeam("G");
+    }
+
     document.addEventListener("DOMContentLoaded", function() {
         applyMatch(pickNextMatch());
         addPendingResults();
@@ -3147,6 +3390,7 @@ footer {
         buildResultsCarousel();
         buildResultCards();
         buildResultCards("negru");
+        buildTournament();
         attachBannerCrests();
         attachCountdownCrests();
         attachCountdownCrestsNeg();
@@ -3303,6 +3547,7 @@ footer {
         });
         document.querySelectorAll(".nav-group").forEach(function(g) { g.classList.remove("open"); });
         document.getElementById("nav-home").classList.add("active");
+        document.body.classList.remove("section-open");
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3360,6 +3605,8 @@ footer {
             document.querySelectorAll(".nav-group").forEach(function(g) { g.classList.remove("open"); });
         }
 
+        document.body.classList.remove("section-open");
+        if (isOpen) document.getElementById("nav-home").classList.add("active");
         if (!isOpen) {
             section.classList.add("open");
             navBtn.classList.add("active");
@@ -3368,7 +3615,8 @@ footer {
                 document.querySelectorAll(".nav-group").forEach(function(g) { g.classList.remove("open"); });
                 if (window.innerWidth > 768) grp.classList.add("open");
             }
-            section.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.body.classList.add("section-open");
+            window.scrollTo({ top: 0, behavior: "smooth" });
             if (id === "golgheter" || id === "pase-de-gol") {
                 playRankRoll(section);
             }
@@ -4017,7 +4265,6 @@ class="youtube-btn">
 
 
 
-
         <tr>
             <td data-label="Data">12.12.2026</td>
             <td data-label="Ora">13:30</td>
@@ -4025,6 +4272,27 @@ class="youtube-btn">
         </tr>
         
     </table>
+
+</section>
+
+<section id="turnee" class="toggle-section">
+
+    <h2>Turnee</h2>
+
+    <div class="tournament">
+        <img src="bdi1.webp?v=2" alt="BDI Elite Cup, 18-20 decembrie 2026, categoria 2018 4+1 - Seven Stars București" width="1600" height="1067" loading="lazy">
+    </div>
+
+    <div class="tr-tabs">
+        <button type="button" class="tr-tab tr-galben active" data-team="G" onclick="showTournamentTeam('G')">🟡 Seven Star Junior G. · Grupa B</button>
+        <button type="button" class="tr-tab tr-negru" data-team="A" onclick="showTournamentTeam('A')">⚫ Seven Star Junior A. · Grupa A</button>
+    </div>
+
+    <div class="tr-panel" id="tr-panel-G"></div>
+    <div class="tr-panel" id="tr-panel-A"></div>
+
+    <div class="top-scorers-total" id="turneu-nota"></div>
+
 
 </section>
 
