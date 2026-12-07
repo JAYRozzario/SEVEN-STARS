@@ -3212,7 +3212,7 @@ body.section-open .results-carousel { display: none; }
     }
 
     // ===== TURNEU (BDI Elite Cup) =====
-    // Fiecare buton (Seven Star Junior G. / Seven Star Junior A.) arata programul grupei lui, pe zile,
+    // Fiecare buton (Seven Star Junior G. / Seven Star Junior A.) arata meciurile echipei noastre, pe zile,
     // si clasamentul grupei. Meciurile echipei noastre sunt evidentiate cu galben.
     // Meci: { zi: "Vineri 18.12", data: "18.12.2026", ora: "11:30", nr: "M2", meci: "Echipa A - Echipa B", scor: "" }
     // Cand se joaca, scrie scorul, ex. scor: "3-1" (in ordinea echipelor din "meci").
@@ -3222,24 +3222,16 @@ body.section-open .results-carousel { display: none; }
             grupa: "Grupa B",
             meciuri: [
                 { zi: "Vineri 18.12", data: "18.12.2026", ora: "13:50", nr: "M6",  meci: "ACS Lazio București - Seven Star Junior G.", scor: "" },
-                { zi: "Vineri 18.12", data: "18.12.2026", ora: "14:25", nr: "M7",  meci: "CS Oxigen Mov - Lions Bucuresti Alb", scor: "" },
-                { zi: "Vineri 18.12", data: "18.12.2026", ora: "15:00", nr: "M8",  meci: "Real Mioveni - ACS Lazio București", scor: "" },
                 { zi: "Vineri 18.12", data: "18.12.2026", ora: "15:35", nr: "M9",  meci: "Seven Star Junior G. - Lions Bucuresti Alb", scor: "" },
                 { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "15:35", nr: "M21", meci: "Real Mioveni - Seven Star Junior G.", scor: "" },
-                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "16:10", nr: "M22", meci: "ACS Lazio București - CS Oxigen Mov", scor: "" },
-                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "16:45", nr: "M23", meci: "Lions Bucuresti Alb - Real Mioveni", scor: "" },
-                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "17:20", nr: "M24", meci: "CS Oxigen Mov - Seven Star Junior G.", scor: "" },
-                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "17:55", nr: "M25", meci: "Lions Bucuresti Alb - ACS Lazio București", scor: "" }
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "17:20", nr: "M24", meci: "CS Oxigen Mov - Seven Star Junior G.", scor: "" }
             ]
         },
         A: {
             grupa: "Grupa A",
             meciuri: [
                 { zi: "Vineri 18.12", data: "18.12.2026", ora: "11:30", nr: "M2",  meci: "Seven Star Junior A. - Dinamo Bucuresti", scor: "" },
-                { zi: "Vineri 18.12", data: "18.12.2026", ora: "12:05", nr: "M3",  meci: "CS Afumați - Inter Galaxy Bucuresti", scor: "" },
                 { zi: "Vineri 18.12", data: "18.12.2026", ora: "12:40", nr: "M4",  meci: "CS Oxigen Alb - Seven Star Junior A.", scor: "" },
-                { zi: "Vineri 18.12", data: "18.12.2026", ora: "13:15", nr: "M5",  meci: "Dinamo Bucuresti - CS Afumați", scor: "" },
-                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "18:30", nr: "M26", meci: "Dinamo Bucuresti - CS Oxigen Alb", scor: "" },
                 { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "19:05", nr: "M27", meci: "Seven Star Junior A. - CS Afumați", scor: "" },
                 { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "20:50", nr: "M30", meci: "Seven Star Junior A. - Inter Galaxy Bucuresti", scor: "" }
             ]
@@ -3353,7 +3345,7 @@ body.section-open .results-carousel { display: none; }
             panel.innerHTML = "";
             var h = document.createElement("h3");
             h.className = "tr-title";
-            h.textContent = "📅 Program " + TURNEU[k].grupa;
+            h.textContent = "📅 Program meciuri";
             panel.appendChild(h);
             var mb = document.createElement("div");
             mb.className = "res-cards";
