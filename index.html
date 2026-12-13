@@ -1350,6 +1350,14 @@ footer {
     margin-bottom: 4px;
 }
 
+.break-info {
+    text-align: center;
+    font-size: 13px;
+    color: #e8e8e8;
+    line-height: 1.5;
+    margin-top: 2px;
+}
+.break-info div + div { margin-top: 2px; }
 .countdown-date {
     font-size: 14px;
     color: #cccccc;
@@ -2589,6 +2597,96 @@ body.section-open .results-carousel { display: none; }
         buildResultCards();
     }
 
+    // Cand nu mai exista meciuri viitoare in tabel (ex. pauza dintre tur si retur),
+    // cardurile cu cronometru nu mai arata "Meciul a inceput!" si 00:00:00, ci:
+    //   - cardul Galben: "Campioni de toamna" + puncte + goluri date/primite
+    //   - cardul Negru: golgheterul, pasatorul si portile intacte (din Rezultate Galben)
+    // Cand adaugi meciuri noi in Meciuri Viitoare, cardurile revin singure la cronometru.
+    var breakOn = {};
+    // Portarul afisat pe cardul Negru in pauza. Meciurile fara gol primit se numara automat.
+    var PORTAR_NUME = "Nectarie (P)";
+    // Media de parade pe meci a portarului: scrie un numar (ex. 5.5) ca sa apara pe card; null = nu se afiseaza.
+    var PARADE_PE_MECI = 5;
+
+    function leadersOf(listId) {
+        var best = null, names = [];
+        document.querySelectorAll("#" + listId + " li").forEach(function(li) {
+            var n = li.querySelector(".pname"), g = li.querySelector(".goals");
+            if (!n || !g) return;
+            var v = parseInt(g.textContent, 10);
+            if (isNaN(v)) return;
+            if (best === null || v > best) { best = v; names = [n.textContent.trim()]; }
+            else if (v === best) names.push(n.textContent.trim());
+        });
+        return best === null ? null : { names: names, n: best };
+    }
+
+    function renderBreak(prefix) {
+        var nameEl = document.getElementById(prefix + "countdown-match-name");
+        if (!nameEl) return;
+        var sec = nameEl.closest(".countdown-section");
+        if (!sec) return;
+        var h3 = sec.querySelector("h3");
+        var line = sec.querySelector(".cp-line");
+        var info = sec.querySelector(".break-info");
+        var lines = [];
+        var st = window.ssStats;
+
+        if (prefix === "") {
+            if (!st) return;
+            var pts = st.wins * 3 + st.draws;
+            if (h3) h3.textContent = "🏆 Campioni de toamnă";
+            nameEl.textContent = pts + " puncte";
+            lines.push(st.gf + " goluri date • " + st.ga + " goluri primite");
+        } else {
+            var sc = leadersOf("top-scorers"), as = leadersOf("top-assists");
+            if (!sc && !as) return;
+            if (h3) h3.textContent = "Cei mai buni din tur";
+            nameEl.textContent = sc ? "⚽ Golgheter: " + sc.names.join(" / ") + " – " + sc.n + (sc.n === 1 ? " gol" : " goluri")
+                                    : "Cei mai buni din tur";
+            if (as) lines.push("🎯 Pasator: " + as.names.join(" / ") + " – " + as.n + (as.n === 1 ? " pasă" : " pase"));
+            if (st) lines.push("🧤 " + PORTAR_NUME + " – " + (st.clean || 0) + ((st.clean || 0) === 1 ? " meci" : " meciuri") + " fără gol primit");
+            if (PARADE_PE_MECI !== null) lines.push("🧤 " + String(PARADE_PE_MECI).replace(".", ",") + " parade pe meci");
+        }
+
+        if (!info && line) {
+            info = document.createElement("div");
+            info.className = "break-info";
+            line.insertAdjacentElement("afterend", info);
+        }
+        if (info) {
+            info.innerHTML = "";
+            lines.forEach(function(t) {
+                var d = document.createElement("div");
+                d.textContent = t;
+                info.appendChild(d);
+            });
+        }
+    }
+
+    function setCountdownBreak(prefix, on) {
+        if (!!breakOn[prefix] === on) return;
+        var nameEl = document.getElementById(prefix + "countdown-match-name");
+        if (!nameEl) return;
+        var sec = nameEl.closest(".countdown-section");
+        var row = sec ? sec.querySelector(".countdown-row") : null;
+        var h3 = sec ? sec.querySelector("h3") : null;
+        var dateEl = document.getElementById(prefix + "countdown-match-date");
+        breakOn[prefix] = on;
+        if (on) {
+            if (h3) { h3.dataset.orig = h3.textContent; h3.textContent = "Pauză între tur și retur"; }
+            nameEl.textContent = "Meciurile din retur vor fi anunțate";
+            if (dateEl) dateEl.textContent = "";
+            if (row) row.style.display = "none";
+            renderBreak(prefix);
+        } else {
+            if (h3 && h3.dataset.orig) h3.textContent = h3.dataset.orig;
+            if (row) row.style.display = "";
+            var info = sec ? sec.querySelector(".break-info") : null;
+            if (info) info.parentNode.removeChild(info);
+        }
+    }
+
     function updateCountdown() {
         var now = new Date();
         var diff = targetDate ? targetDate - now : -1;
@@ -2602,14 +2700,11 @@ body.section-open .results-carousel { display: none; }
                 attachCountdownCrests();
                 diff = targetDate - now;
             } else {
-                document.getElementById("countdown-match-name").textContent = "Meciul a început!";
-                document.getElementById("countdown-days").textContent = "00";
-                document.getElementById("countdown-hours").textContent = "00";
-                document.getElementById("countdown-minutes").textContent = "00";
-                document.getElementById("countdown-seconds").textContent = "00";
+                setCountdownBreak("", true);
                 return;
             }
         }
+        setCountdownBreak("", false);
 
         var days = Math.floor(diff / (1000 * 60 * 60 * 24));
         var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -2665,13 +2760,11 @@ body.section-open .results-carousel { display: none; }
                 attachCountdownCrestsNeg();
                 diff = targetDateNeg - now;
             } else {
-                document.getElementById("neg-countdown-match-name").textContent = "Meciul a început!";
-                ["days", "hours", "minutes", "seconds"].forEach(function(k) {
-                    document.getElementById("neg-countdown-" + k).textContent = "00";
-                });
+                setCountdownBreak("neg-", true);
                 return;
             }
         }
+        setCountdownBreak("neg-", false);
 
         var days = Math.floor(diff / (1000 * 60 * 60 * 24));
         var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -2951,7 +3044,7 @@ body.section-open .results-carousel { display: none; }
     // Scorul e in ordinea echipelor din "Meci"; echipa noastra e cea care incepe cu "Seven Stars".
     // Meciurile fara scor (ex. "-") nu se numara.
     function buildStats() {
-        var st = { played: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0 };
+        var st = { played: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0, clean: 0 };
         document.querySelectorAll("#rezultate table tr").forEach(function(row) {
             var c = row.querySelectorAll("td");
             if (c.length < 4) return;
@@ -2969,6 +3062,7 @@ body.section-open .results-carousel { display: none; }
             var a = parseInt(sm[1], 10), b = parseInt(sm[2], 10);
             var gf = homeUs ? a : b, ga = homeUs ? b : a;
             st.played++; st.gf += gf; st.ga += ga;
+            if (ga === 0) st.clean++;
             if (gf > ga) st.wins++; else if (gf === ga) st.draws++; else st.losses++;
         });
         document.getElementById("stat-played").textContent = st.played;
@@ -3395,6 +3489,7 @@ body.section-open .results-carousel { display: none; }
         buildTopScorers();
         buildTopAssists();
         buildStats();
+        ["", "neg-"].forEach(function(pf) { if (breakOn[pf]) renderBreak(pf); });
         buildStandings();
         buildResultsCarousel();
         buildResultCards();
@@ -3650,7 +3745,21 @@ body.section-open .results-carousel { display: none; }
 <tr>
             <td data-label="Data">12.12.2026</td>
             <td data-label="Ora">13:30</td>
-            <td data-label="Meci">Seven Stars - Galactik</td>
+            <td data-label="Meci">Seven Stars - Galactik
+                <div class="scorers">
+                    <button type="button" class="scorers-toggle" data-list="g" onclick="toggleScorers(this)">⚽ Marcatori <span class="arrow">▼</span></button>
+                    <button type="button" class="scorers-toggle" data-list="a" onclick="toggleScorers(this)">🎯 Pase De Gol <span class="arrow">▼</span></button>
+                    <div class="scorers-list" data-list="g">
+                        <div>David T. (3)</div>
+                        <div>Denis C. (2)</div>
+                        <div>Marco N. (1)</div>
+                    </div>
+                    <div class="scorers-list assists-list" data-list="a">
+                        <div>Patrick S. (1)</div>
+                        <div>Denis C. (1)</div>
+                        <div>Vlad D. (1)</div>
+                    </div>
+                </div></td>
             <td data-label="Scor">6-2</td>
             <td data-label="Status" class="win">Victorie</td>
             <td data-label="LINK MECI">
