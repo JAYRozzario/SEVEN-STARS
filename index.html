@@ -2826,6 +2826,14 @@ body.section-open .results-carousel { display: none; }
         "Inter Galaxy Bucuresti": "Intergalaxy.png",
         "Seven Stars Jr.A": "Seven Stars.png",
         "Seven Stars Jr.G": "Seven Stars.png",
+        "CS Oxigen": "oxigen.png",
+        "ACS Lazio București": "lazio.png",
+        "ACS Lazio Bucuresti": "lazio.png",
+        "Dinamo Bucuresti": "dinamo.png",
+        "Real Mioveni": "mioveni.png",
+        "Lions Bucuresti": "lions.png",
+        "CS Afumați": "afumati.png",
+        "CS Afumati": "afumati.png",
         "Luc Buc": "Luc Buc.png",
         "Marius Lacatus": "Marius Lacatus.png",
         "Partizan": "Partizan.png",
@@ -4796,7 +4804,7 @@ class="youtube-btn">
      Citeste automat programul din TURNEU (meniul Turnee): cand scrii scorul
      la un meci, bannerul trece singur la urmatorul meci al echipei. -->
 <style>
-.bdi-next { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 auto 16px; max-width: 1200px; padding: 0 12px; box-sizing: border-box; }
+.bdi-next { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 20px 0; box-sizing: border-box; }
 .bdi-card { position: relative; overflow: hidden; border-radius: 14px; padding: 14px 16px 16px; cursor: pointer; color: #fff;
     border: 2px solid #FFD700; box-shadow: 0 4px 14px rgba(0,0,0,0.25); transition: transform .2s, box-shadow .2s; text-align: center; }
 .bdi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
@@ -4824,8 +4832,14 @@ class="youtube-btn">
 .bdi-status.live { color: #ff4d4d; animation: bdiPulse 1.2s infinite; }
 @keyframes bdiPulse { 50% { opacity: .45; } }
 body.section-open .bdi-next { display: none; }
+/* Pe durata turneului: pe Acasa raman doar bannerele BDI + Galerie.
+   Bannerele si rezultatele de campionat sunt doar ascunse (nu sterse).
+   Ca sa revina, sterge cele 3 randuri de mai jos. */
+.hero-left,
+.hero-right > .neg-banner,
+.results-carousel { display: none !important; }
 @media (max-width: 768px) {
-    .bdi-next { grid-template-columns: 1fr; gap: 10px; }
+    .bdi-next { grid-template-columns: 1fr; gap: 10px; margin: 10px 10px 0; }
     .bdi-box { width: 50px; }
     .bdi-num { font-size: 19px; }
 }
