@@ -3335,13 +3335,14 @@ body.section-open .results-carousel { display: none; }
     // si clasamentul grupei. Meciurile echipei noastre sunt evidentiate cu galben.
     // Meci: { zi: "Vineri 18.12", data: "18.12.2026", ora: "11:30", nr: "M2", meci: "Echipa A - Echipa B", scor: "" }
     // Cand se joaca, scrie scorul, ex. scor: "3-1" (in ordinea echipelor din "meci").
+    // Optional: marcatori: ["Nume X. (goluri)"], video: "link YouTube" (apar pe cardul meciului).
     // Clasament: n = echipa, w/d/l = victorii/egaluri/infrangeri, gf/ga = goluri date/primite, f = forma (V/E/I).
     var TURNEU = {
         G: {
             grupa: "Grupa B",
             meciuri: [
-                { zi: "Vineri 18.12", data: "18.12.2026", ora: "13:50", nr: "M6",  meci: "CS Oxigen Mov - Seven Stars Jr.G", scor: "" },
-                { zi: "Vineri 18.12", data: "18.12.2026", ora: "15:35", nr: "M12", meci: "Seven Stars Jr.G - Lions Bucuresti Alb", scor: "" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "13:50", nr: "M6",  meci: "CS Oxigen Mov - Seven Stars Jr.G", scor: "7-1" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "15:35", nr: "M12", meci: "Seven Stars Jr.G - Lions Bucuresti Alb", scor: "0-6" },
                 { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "15:35", nr: "M21", meci: "CS Afumați - Seven Stars Jr.G", scor: "" },
                 { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "17:20", nr: "M27", meci: "Real Mioveni - Seven Stars Jr.G", scor: "" }
             ]
@@ -3349,8 +3350,10 @@ body.section-open .results-carousel { display: none; }
         A: {
             grupa: "Grupa A",
             meciuri: [
-                { zi: "Vineri 18.12", data: "18.12.2026", ora: "11:30", nr: "M2",  meci: "Seven Stars Jr.A - CS Oxigen Alb", scor: "" },
-                { zi: "Vineri 18.12", data: "18.12.2026", ora: "12:40", nr: "M4",  meci: "Dinamo Bucuresti - Seven Stars Jr.A", scor: "" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "11:30", nr: "M2",  meci: "Seven Stars Jr.A - CS Oxigen Alb", scor: "1-6",
+                  marcatori: ["Damian G. (1)"], video: "https://youtu.be/jrWUS1WnzeM" },
+                { zi: "Vineri 18.12", data: "18.12.2026", ora: "12:40", nr: "M4",  meci: "Dinamo Bucuresti - Seven Stars Jr.A", scor: "6-2",
+                  marcatori: ["Rares O. (1)", "Denis C. (1)"], video: "https://youtu.be/ubhPbS1ICRo" },
                 { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "19:05", nr: "M33", meci: "Seven Stars Jr.A - ACS Lazio București", scor: "" },
                 { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "20:50", nr: "M39", meci: "Seven Stars Jr.A - Inter Galaxy Bucuresti", scor: "" }
             ]
@@ -3359,18 +3362,18 @@ body.section-open .results-carousel { display: none; }
     // Grupele turneului. Ordinea din lista se pastreaza la egalitate de puncte.
     var TURNEU_GRUPE = {
         "Grupa A": [
-            { n: "Inter Galaxy Bucuresti", w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
-            { n: "CS Oxigen Alb",          w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
-            { n: "Dinamo Bucuresti",       w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
-            { n: "Seven Stars Jr.A",       w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
-            { n: "ACS Lazio București",    w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" }
+            { n: "CS Oxigen Alb",          w: 2, d: 0, l: 0, gf: 10, ga: 2,  f: "VV" },
+            { n: "Dinamo Bucuresti",       w: 2, d: 0, l: 0, gf: 7,  ga: 2,  f: "VV" },
+            { n: "ACS Lazio București",    w: 1, d: 0, l: 1, gf: 6,  ga: 6,  f: "VI" },
+            { n: "Inter Galaxy Bucuresti", w: 0, d: 0, l: 2, gf: 2,  ga: 6,  f: "II" },
+            { n: "Seven Stars Jr.A",       w: 0, d: 0, l: 2, gf: 3,  ga: 12, f: "II" }
         ],
         "Grupa B": [
-            { n: "CS Oxigen Mov",          w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
-            { n: "Seven Stars Jr.G",       w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
-            { n: "Real Mioveni",           w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
-            { n: "Lions Bucuresti Alb",    w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" },
-            { n: "CS Afumați",             w: 0, d: 0, l: 0, gf: 0, ga: 0, f: "" }
+            { n: "Lions Bucuresti Alb",    w: 2, d: 0, l: 0, gf: 9,  ga: 2,  f: "VV" },
+            { n: "CS Oxigen Mov",          w: 1, d: 1, l: 0, gf: 11, ga: 5,  f: "VE" },
+            { n: "Real Mioveni",           w: 1, d: 0, l: 1, gf: 4,  ga: 4,  f: "IV" },
+            { n: "CS Afumați",             w: 0, d: 1, l: 1, gf: 5,  ga: 6,  f: "EI" },
+            { n: "Seven Stars Jr.G",       w: 0, d: 0, l: 2, gf: 1,  ga: 13, f: "II" }
         ]
     };
     var TURNEU_NOTA = "Duminică 20.12: fazele eliminatorii, programul apare după grupe.";
@@ -3429,7 +3432,41 @@ body.section-open .results-carousel { display: none; }
             t.appendChild(resTeamRow(teams[0].trim(), sm ? sm[1] : "-"));
             t.appendChild(resTeamRow(teams[1].trim(), sm ? sm[2] : "-"));
             main.appendChild(t);
+            var ytId = youtubeId(m.video);
+            if (ytId) {
+                var th = document.createElement("a");
+                th.className = "res-thumb";
+                th.href = m.video;
+                th.target = "_blank";
+                th.rel = "noopener";
+                th.title = "Vezi video";
+                var img = document.createElement("img");
+                img.alt = "Video " + m.meci;
+                img.loading = "lazy";
+                img.src = "https://i.ytimg.com/vi/" + ytId + "/mqdefault.jpg";
+                img.style.objectPosition = "50% 50%";
+                img.onerror = function() { this.onerror = null; this.src = nextGalleryThumb(); };
+                th.appendChild(img);
+                var pl = document.createElement("span");
+                pl.className = "res-play";
+                pl.innerHTML = '<span class="res-play-dot">▶</span>Video';
+                th.appendChild(pl);
+                main.appendChild(th);
+            }
             card.appendChild(main);
+            if (m.marcatori && m.marcatori.length) {
+                var sc = document.createElement("div");
+                sc.className = "scorers";
+                sc.innerHTML = '<button type="button" class="scorers-toggle" data-list="g" onclick="toggleScorers(this)">⚽ Marcatori <span class="arrow">▼</span></button>' +
+                    '<div class="scorers-list" data-list="g"></div>';
+                var ls = sc.querySelector(".scorers-list");
+                m.marcatori.forEach(function(n) {
+                    var d = document.createElement("div");
+                    d.textContent = n;
+                    ls.appendChild(d);
+                });
+                card.appendChild(sc);
+            }
             box.appendChild(card);
         });
     }
