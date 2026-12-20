@@ -2245,6 +2245,12 @@ body.section-open .results-carousel { display: none; }
 .tr-live:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
 .tr-live-title { font-size: 17px; font-weight: bold; color: #FFD700; }
 .tr-live-sub { font-size: 14px; }
+button.tr-live { border: none; cursor: pointer; font-family: inherit; text-align: left; }
+.tr-live-arrow { display: inline-block; transition: transform 0.2s; }
+.tr-live.open .tr-live-arrow { transform: rotate(90deg); }
+/* Rezultatele si clasamentele apar doar dupa click pe butonul BDI Elite Cup */
+.tr-results { display: none; }
+.tr-results.open { display: block; animation: navSubIn 0.25s ease-out; }
 </style>
 </head>
 <body>
@@ -3388,6 +3394,17 @@ body.section-open .results-carousel { display: none; }
     };
     var TURNEU_NOTA = "";
 
+    // Butonul "BDI Elite Cup": arata / ascunde butoanele echipelor + rezultatele si clasamentele.
+    function toggleTrResults(force) {
+        var w = document.getElementById("tr-results");
+        var b = document.getElementById("tr-live-btn");
+        if (!w) return;
+        var open = (force === undefined) ? !w.classList.contains("open") : !!force;
+        w.classList.toggle("open", open);
+        if (b) { b.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); }
+        if (open) setTimeout(function() { w.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+    }
+
     function isOurs(name) { return /^seven star/i.test((name || "").trim()); }
 
     function showTournamentTeam(team) {
@@ -4475,10 +4492,12 @@ class="youtube-btn">
         <img src="bdi1.webp?v=2" alt="BDI Elite Cup, 18-20 decembrie 2026, categoria 2018 4+1 - Seven Stars București" width="1600" height="1067" loading="lazy">
     </div>
 
-    <a class="tr-live" href="https://next-star.ro/turnee_nextstar/bdi-elite-cup-2026/" target="_blank" rel="noopener">
+    <button type="button" class="tr-live" id="tr-live-btn" onclick="toggleTrResults()" aria-expanded="false" aria-controls="tr-results">
         <span class="tr-live-title">⚽ BDI Elite Cup</span>
-        <span class="tr-live-sub">Vezi clasamentul și rezultatele live ›</span>
-    </a>
+        <span class="tr-live-sub">Vezi rezultatele și clasamentul <span class="tr-live-arrow">›</span></span>
+    </button>
+
+    <div class="tr-results" id="tr-results">
 
 
     <div class="tr-tabs">
@@ -4490,6 +4509,7 @@ class="youtube-btn">
     <div class="tr-panel" id="tr-panel-A"></div>
 
     <div class="top-scorers-total" id="turneu-nota"></div>
+    </div>
 
 
 </section>
@@ -4955,6 +4975,7 @@ body.section-open .bdi-next { display: none; }
                 var go = function() {
                     if (typeof openSection === "function") openSection("turnee");
                     if (typeof showTournamentTeam === "function") showTournamentTeam(k);
+                    if (typeof toggleTrResults === "function") toggleTrResults(true);
                 };
                 card.onclick = go;
                 card.onkeydown = function(e) { if (e.key === "Enter") go(); };
