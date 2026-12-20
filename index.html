@@ -3354,19 +3354,23 @@ body.section-open .results-carousel { display: none; }
                   marcatori: ["Damian G. (1)"], video: "https://youtu.be/jrWUS1WnzeM" },
                 { zi: "Vineri 18.12", data: "18.12.2026", ora: "12:40", nr: "M4",  meci: "Dinamo Bucuresti - Seven Stars Jr.A", scor: "6-2",
                   marcatori: ["Rares O. (1)", "Denis C. (1)"], video: "https://youtu.be/ubhPbS1ICRo" },
-                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "19:05", nr: "M33", meci: "Seven Stars Jr.A - ACS Lazio București", scor: "" },
-                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "20:50", nr: "M39", meci: "Seven Stars Jr.A - Inter Galaxy Bucuresti", scor: "" }
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "19:05", nr: "M33", meci: "Seven Stars Jr.A - ACS Lazio București", scor: "4-1",
+                  marcatori: ["David T. (2)", "Rares O. (1)", "Damian G. (1)"] },
+                { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "20:50", nr: "M39", meci: "Seven Stars Jr.A - Inter Galaxy Bucuresti", scor: "2-0",
+                  marcatori: ["Rares O. (1)", "Denis C. (1)"] },
+                { zi: "Duminică 20.12", etapa: "faza eliminatorie", data: "20.12.2026", ora: "08:00", nr: "", meci: "Seven Stars Jr.A - AFC Evolis Pitesti", scor: "" },
+                { zi: "Duminică 20.12", etapa: "faza eliminatorie", data: "20.12.2026", ora: "10:20", nr: "", meci: "Seven Stars Jr.A - SF Banel Nicolita", scor: "" }
             ]
         }
     };
     // Grupele turneului. Ordinea din lista se pastreaza la egalitate de puncte.
     var TURNEU_GRUPE = {
         "Grupa A": [
-            { n: "CS Oxigen Alb",          w: 2, d: 0, l: 0, gf: 10, ga: 2,  f: "VV" },
-            { n: "Dinamo Bucuresti",       w: 2, d: 0, l: 0, gf: 7,  ga: 2,  f: "VV" },
-            { n: "ACS Lazio București",    w: 1, d: 0, l: 1, gf: 6,  ga: 6,  f: "VI" },
-            { n: "Inter Galaxy Bucuresti", w: 0, d: 0, l: 2, gf: 2,  ga: 6,  f: "II" },
-            { n: "Seven Stars Jr.A",       w: 0, d: 0, l: 2, gf: 3,  ga: 12, f: "II" }
+            { n: "CS Oxigen Alb",          w: 4, d: 0, l: 0, gf: 20, ga: 8,  f: "VVVV" },
+            { n: "Dinamo Bucuresti",       w: 3, d: 0, l: 1, gf: 12, ga: 8,  f: "VVIV" },
+            { n: "Seven Stars Jr.A",       w: 2, d: 0, l: 2, gf: 9,  ga: 13, f: "IIVV" },
+            { n: "ACS Lazio București",    w: 1, d: 0, l: 3, gf: 7,  ga: 12, f: "VIII" },
+            { n: "Inter Galaxy Bucuresti", w: 0, d: 0, l: 4, gf: 5,  ga: 12, f: "IIII" }
         ],
         "Grupa B": [
             { n: "Lions Bucuresti Alb",    w: 2, d: 0, l: 0, gf: 9,  ga: 2,  f: "VV" },
@@ -3376,7 +3380,7 @@ body.section-open .results-carousel { display: none; }
             { n: "Seven Stars Jr.G",       w: 0, d: 0, l: 2, gf: 1,  ga: 13, f: "II" }
         ]
     };
-    var TURNEU_NOTA = "Duminică 20.12: fazele eliminatorii, programul apare după grupe.";
+    var TURNEU_NOTA = "Duminică 20.12: faza eliminatorie.";
 
     function isOurs(name) { return /^seven star/i.test((name || "").trim()); }
 
@@ -3402,7 +3406,7 @@ body.section-open .results-carousel { display: none; }
                 var dh = document.createElement("div");
                 dh.className = "tr-day";
                 dh.style.gridColumn = "1 / -1";
-                dh.textContent = "📅 " + m.zi + " · faza grupelor";
+                dh.textContent = "📅 " + m.zi + " · " + (m.etapa || "faza grupelor");
                 box.appendChild(dh);
             }
             var card = document.createElement("div");
