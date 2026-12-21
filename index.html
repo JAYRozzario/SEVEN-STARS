@@ -2250,6 +2250,32 @@ button.tr-live { border: none; cursor: pointer; font-family: inherit; text-align
 .tr-live.open .tr-live-arrow { transform: rotate(90deg); }
 /* Rezultatele si clasamentele apar doar dupa click pe butonul BDI Elite Cup */
 .tr-results { display: none; }
+/* Faze eliminatorii + meciuri de clasament (dupa grupe) */
+.ko-wrap { background: #1b2a4a; border-radius: 16px; padding: 18px 14px; margin-top: 24px; color: #ffffff; }
+.ko-title { text-align: center; color: #FFD700; font-weight: bold; font-size: 18px; margin: 0 0 6px; }
+.ko-round { text-align: center; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #c9d1e6; margin: 16px 0 8px; font-weight: bold; }
+.ko-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ko-m { background: #ffffff; color: #1a1a2e; border-radius: 10px; padding: 8px 10px; width: 210px; box-sizing: border-box; }
+.ko-m.final { box-shadow: inset 0 0 0 3px #FFD700; background: #fffbe6; }
+.ko-m.ours { box-shadow: inset 0 0 0 3px #FFD700; background: #fffbe6; }
+.ko-meta { font-size: 10px; color: #8a8a99; margin-bottom: 4px; font-weight: bold; }
+.ko-meta .ko-tag { color: #1a1a2e; margin-right: 4px; }
+.ko-t { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 2px 0; color: #555555; }
+.ko-t img, .ko-ph { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
+.ko-ph { border-radius: 50%; background: #e3e5ea; color: #555; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.ko-t .ko-n { flex: 1; min-width: 0; }
+.ko-t .ko-g { font-weight: bold; min-width: 14px; text-align: right; }
+.ko-t.win { color: #1a1a2e; font-weight: bold; }
+.ko-t.us .ko-n { flex: 0 1 auto; color: #000; background: #FFD700; border-radius: 4px; padding: 0 5px; font-weight: bold; }
+.ko-t .ko-g { margin-left: auto; }
+.ko-pen { text-align: center; font-size: 11px; color: #c47f00; margin-top: 2px; font-weight: bold; }
+.ko-champ { margin: 18px auto 4px; display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #FFD700, #e6b800); color: #1a1a2e; border-radius: 12px; padding: 10px 18px; width: max-content; max-width: 100%; box-sizing: border-box; }
+.ko-champ img, .ko-champ .ko-ph { width: 40px; height: 40px; background: #fff; border-radius: 8px; padding: 3px; box-sizing: border-box; }
+.ko-champ-n { font-size: 18px; font-weight: bold; }
+.ko-champ-s { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; }
+.ko-list { display: flex; flex-direction: column; gap: 8px; max-width: 460px; margin: 10px auto 0; }
+.ko-list .ko-m { width: 100%; }
+@media (max-width: 600px) { .ko-m { width: calc(50% - 5px); } .ko-list .ko-m { width: 100%; } .ko-t { font-size: 12px; } }
 .tr-results.open { display: block; animation: navSubIn 0.25s ease-out; }
 </style>
 </head>
@@ -2833,6 +2859,14 @@ button.tr-live { border: none; cursor: pointer; font-family: inherit; text-align
         "CS Oxigen": "oxigen.png",
         "SF Banel Nicolita": "banel.png",
         "AFC Evolis Pitesti": "evolis.png",
+        "FC Voluntari": "voluntari.png",
+        "Viitorul Bucuresti": "viitorul.png",
+        "ASPOL Bucuresti": "aspol.png",
+        "ACS Juniorul 2014": "juniorul2014.png",
+        "FC Player": "fcplayer.png",
+        "Fortuna Arad": "fortuna.png",
+        "Astra Kids": "astrakids.png",
+        "Lions Bucuresti Albastru": "lions_albastru.png",
         "ACS Lazio București": "lazio.png",
         "ACS Lazio Bucuresti": "lazio.png",
         "Dinamo Bucuresti": "dinamo.png",
@@ -3366,9 +3400,9 @@ button.tr-live { border: none; cursor: pointer; font-family: inherit; text-align
                   marcatori: ["David T. (2)", "Rares O. (1)", "Damian G. (1)"], video: "https://youtu.be/8tThJCgqINY" },
                 { zi: "Sâmbătă 19.12", data: "19.12.2026", ora: "20:50", nr: "M39", meci: "Seven Stars Galben - Inter Galaxy Bucuresti", scor: "2-0",
                   marcatori: ["Rares O. (1)", "Denis C. (1)"], video: "https://youtu.be/oiO2S6Zab_U" },
-                { zi: "Duminică 20.12", etapa: "jocuri pentru clasament", data: "20.12.2026", ora: "08:00", nr: "", meci: "Seven Stars Galben - AFC Evolis Pitesti", scor: "6-5",
+                { zi: "Duminică 20.12", etapa: "jocuri pentru clasament", data: "20.12.2026", ora: "08:00", nr: "M41", meci: "Seven Stars Galben - AFC Evolis Pitesti", scor: "6-5",
                   video: "https://youtu.be/kJAowtL41Jg" },
-                { zi: "Duminică 20.12", etapa: "jocuri pentru clasament", data: "20.12.2026", ora: "10:20", nr: "", meci: "Seven Stars Galben - SF Banel Nicolita", scor: "2-4",
+                { zi: "Duminică 20.12", etapa: "jocuri pentru clasament", data: "20.12.2026", ora: "10:20", nr: "M45", meci: "Seven Stars Galben - SF Banel Nicolita", scor: "2-4",
                   video: "https://youtu.be/BpnQJi5z-gE" }
             ]
         }
@@ -3401,6 +3435,81 @@ button.tr-live { border: none; cursor: pointer; font-family: inherit; text-align
         w.classList.toggle("open", open);
         if (b) { b.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); }
         if (open) setTimeout(function() { w.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+    }
+
+    // Dupa grupe: faze eliminatorii si meciuri de clasament (toate echipele categoriei 2018).
+    // Scor in ordinea echipelor din "meci"; pen = penalty-uri (dp), ex. "1-2".
+    var TURNEU_FINAL = {
+        eliminatorii: [
+            { faza: "Sferturi", meciuri: [
+                { nr: "M47", ora: "11:30", meci: "CS Oxigen Alb - FC Voluntari", scor: "0-3" },
+                { nr: "M48", ora: "12:05", meci: "Lions Bucuresti Alb - Viitorul Bucuresti", scor: "0-4" },
+                { nr: "M49", ora: "12:40", meci: "ASPOL Bucuresti - Dinamo Bucuresti", scor: "0-0", pen: "1-2" },
+                { nr: "M50", ora: "13:15", meci: "ACS Juniorul 2014 - Real Mioveni", scor: "0-0", pen: "1-3" }
+            ]},
+            { faza: "Semifinale", meciuri: [
+                { nr: "M51", ora: "13:50", meci: "FC Voluntari - Viitorul Bucuresti", scor: "4-7" },
+                { nr: "M52", ora: "14:25", meci: "Dinamo Bucuresti - Real Mioveni", scor: "0-5" }
+            ]},
+            { faza: "Finala mică", meciuri: [
+                { nr: "M53", ora: "15:35", meci: "FC Voluntari - Dinamo Bucuresti", scor: "5-2" }
+            ]},
+            { faza: "Finala", finala: true, meciuri: [
+                { nr: "M54", ora: "16:10", meci: "Viitorul Bucuresti - Real Mioveni", scor: "0-6" }
+            ]}
+        ],
+        campioana: "Real Mioveni",
+        clasament: [
+            { nr: "M41", ora: "08:00", meci: "Seven Stars Galben - AFC Evolis Pitesti", scor: "6-5" },
+            { nr: "M42", ora: "08:35", meci: "Seven Stars Negru - FC Player", scor: "2-0" },
+            { nr: "M43", ora: "09:10", meci: "ACS Lazio București - Lions Bucuresti Albastru", scor: "2-4" },
+            { nr: "M44", ora: "09:45", meci: "CS Oxigen Mov - Fortuna Arad", scor: "2-1" },
+            { nr: "M45", ora: "10:20", meci: "Seven Stars Galben - SF Banel Nicolita", scor: "2-4" },
+            { nr: "M46", ora: "10:55", meci: "CS Afumați - Astra Kids", scor: "0-8" }
+        ]
+    };
+
+    function koCrest(name) {
+        var f = crestFile(name) || crestFile(name.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+        return f ? '<img src="' + f + '" alt="" loading="lazy">' : '<span class="ko-ph">' + name.charAt(0).toUpperCase() + '</span>';
+    }
+
+    function koMatch(m, extraCls, tag) {
+        var t = m.meci.split(/\s-\s/), sc = (m.scor || "").match(/(\d+)\s*-\s*(\d+)/);
+        var a = sc ? +sc[1] : null, b = sc ? +sc[2] : null, w = -1;
+        if (sc) {
+            if (a !== b) w = a > b ? 0 : 1;
+            else if (m.pen) { var p = m.pen.split("-"); w = +p[0] > +p[1] ? 0 : 1; }
+        }
+        var us = isOurs(t[0]) || isOurs(t[1]);
+        var h = '<div class="ko-m' + (extraCls ? " " + extraCls : "") + (us ? " ours" : "") + '"><div class="ko-meta">' +
+            (tag ? '<span class="ko-tag">' + tag + '</span>' : '') + (m.finala ? "🏆 " : "") +
+            m.nr + ' · Dum 20.12 · ' + m.ora + '</div>';
+        [0, 1].forEach(function(i) {
+            var n = (t[i] || "").trim();
+            h += '<div class="ko-t' + (w === i ? " win" : "") + (isOurs(n) ? " us" : "") + '">' + koCrest(n) +
+                 '<span class="ko-n">' + n + '</span><span class="ko-g">' + (sc ? (i ? b : a) : "-") + '</span></div>';
+        });
+        if (m.pen) h += '<div class="ko-pen">🥅 ' + m.pen + ' dp</div>';
+        return h + '</div>';
+    }
+
+    function buildKnockout() {
+        var box = document.getElementById("tr-ko");
+        if (!box || typeof TURNEU_FINAL === "undefined") return;
+        var h = '<div class="ko-wrap"><div class="ko-title">🏆 Faze eliminatorii</div>';
+        TURNEU_FINAL.eliminatorii.forEach(function(r) {
+            h += '<div class="ko-round">' + r.faza + '</div><div class="ko-row">';
+            r.meciuri.forEach(function(m) { if (r.finala) m.finala = true; h += koMatch(m, r.finala ? "final" : ""); });
+            h += '</div>';
+        });
+        if (TURNEU_FINAL.campioana) {
+            h += '<div class="ko-champ">' + koCrest(TURNEU_FINAL.campioana) + '<div><div class="ko-champ-n">' +
+                 TURNEU_FINAL.campioana + '</div><div class="ko-champ-s">Campioană</div></div></div>';
+        }
+        h += '</div><div class="ko-wrap"><div class="ko-title">📋 Meciuri de clasament</div><div class="ko-list">';
+        TURNEU_FINAL.clasament.forEach(function(m) { h += koMatch(m, "", "Clasament"); });
+        box.innerHTML = h + '</div></div>';
     }
 
     function isOurs(name) { return /^seven star/i.test((name || "").trim()); }
@@ -3543,6 +3652,7 @@ button.tr-live { border: none; cursor: pointer; font-family: inherit; text-align
         });
         var nota = document.getElementById("turneu-nota");
         if (nota) nota.textContent = TURNEU_NOTA;
+        buildKnockout();
         showTournamentTeam("A");
     }
 
@@ -4502,6 +4612,8 @@ class="youtube-btn">
 
     <div class="tr-panel" id="tr-panel-G"></div>
     <div class="tr-panel" id="tr-panel-A"></div>
+
+    <div id="tr-ko"></div>
 
     <div class="top-scorers-total" id="turneu-nota"></div>
     </div>
